@@ -18,6 +18,7 @@ zephyr_library_sources_ifdef(
 	../src/platforms/common/jtagtap.c
 	../src/platforms/common/swdptap.c
 	../src/platforms/zephyr/platform.c
+	../src/platforms/zephyr/timing.c
 	../src/platforms/zephyr/gdb_if.c
 	../src/target/adi.c
 	../src/target/adiv5.c

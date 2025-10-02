@@ -54,7 +54,13 @@
 #include <malloc.h>
 /* `alloca()` on FreeBSD is visible from <stdlib.h>, and <alloca.h> does not exist */
 #elif !defined(__FreeBSD__)
+#ifdef __GNUC__
+#ifndef alloca
+#define alloca __builtin_alloca
+#endif
+#else
 #include <alloca.h>
+#endif
 #endif
 // IWYU pragma: begin_keep
 #include <stdint.h>

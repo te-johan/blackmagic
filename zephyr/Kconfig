@@ -1,0 +1,4 @@
+config BLACK_MAGIC_PROBE
+    bool "enable black magic probe"
+    default n
+    select REQUIRES_FULL_LIBC

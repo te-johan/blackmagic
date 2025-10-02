@@ -21,20 +21,37 @@
 #include "general.h"
 #include "gdb_if.h"
 
+#include <zephyr/kernel.h>
+#include <zephyr/drivers/uart.h>
+
+static const struct device *cdc = DEVICE_DT_GET(DT_NODELABEL(cdc_acm_uart0));
+
 void gdb_if_putchar(const char c, const bool flush)
 {
+	(void)flush;
+	uart_poll_out(cdc, c);
 }
 
 void gdb_if_flush(const bool force)
 {
+	(void)force;
 }
 
 char gdb_if_getchar(void)
 {
-	return 0;
+	unsigned char c;
+	while (uart_poll_in(cdc, &c) != 0);
+	return c;
 }
 
 char gdb_if_getchar_to(uint32_t timeout)
 {
-	return -1;
+	unsigned char c;
+	uint32_t t = k_uptime_get_32() + timeout;
+	while (uart_poll_in(cdc, &c) != 0) {
+		if (t < k_uptime_get_32()) {
+			return -1;
+		}
+	}
+	return c;
 }

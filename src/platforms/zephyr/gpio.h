@@ -22,18 +22,21 @@
 #define PLATFORMS_ZEPHYR_GPIO_H
 
 #include <stdint.h>
+#include <fsl_gpio.h>
 
 static inline void gpio_set(const uint32_t gpioport, const uint16_t gpios)
 {
+	GPIO->SET[gpioport] = BIT(gpios);
 }
 
 static inline void gpio_clear(const uint32_t gpioport, const uint16_t gpios)
 {
+	GPIO->CLR[gpioport] = BIT(gpios);
 }
 
 static inline uint16_t gpio_get(const uint32_t gpioport, const uint16_t gpios)
 {
-    return 0;
+	return ((GPIO->PIN[gpioport] >> gpios) & 1);
 }
 
 static inline void gpio_set_val(const uint32_t gpioport, const uint16_t gpios, const bool val)

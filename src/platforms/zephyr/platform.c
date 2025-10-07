@@ -32,15 +32,30 @@ int platform_hwversion(void)
 
 void platform_init(void)
 {
+	IOCON->PIO[NRST_NOE_PORT][NRST_NOE_PIN] = 0;
+	GPIO->CLR[NRST_NOE_PORT] = (1u << NRST_NOE_PIN);
+	GPIO->DIR[NRST_NOE_PORT] |= (1u << NRST_NOE_PIN);
+
+	IOCON->PIO[SWDIO_DNOE_PORT][SWDIO_DNOE_PIN] = 0;
+	GPIO->CLR[SWDIO_DNOE_PORT] = (1u << SWDIO_DNOE_PIN);
+	GPIO->DIR[SWDIO_DNOE_PORT] |= (1u << SWDIO_DNOE_PIN);
 }
 
 void platform_nrst_set_val(bool assert)
 {
+	if (assert) {
+		GPIO->DIR[NRST_PORT] &= ~(1u << NRST_PIN);
+		GPIO->CLR[NRST_NOE_PORT] = (1u << NRST_NOE_PIN);
+	} else {
+		GPIO->SET[NRST_NOE_PORT] = (1u << NRST_NOE_PIN);
+		GPIO->DIR[NRST_PORT] |= (1u << NRST_PIN);
+		GPIO->CLR[NRST_PORT] |= (1u << NRST_PIN);
+	}
 }
 
 bool platform_nrst_get_val(void)
 {
-	return true;
+	return gpio_get(NRST_PORT, NRST_PIN);
 }
 
 const char *platform_target_voltage(void)

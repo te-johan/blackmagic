@@ -30,6 +30,7 @@
 #define NO_LIBOPENCM3
 #define FIRMWARE_VERSION ""
 
+/* jtag unsupported by probe */
 #define JTAG_PORT 0
 #define TDO_PORT  JTAG_PORT
 #define TDI_PORT  JTAG_PORT
@@ -40,25 +41,38 @@
 #define TMS_PIN   0
 #define TCK_PIN   0
 
-#define SWDIO_PORT JTAG_PORT
-#define SWCLK_PORT JTAG_PORT
-#define SWDIO_PIN  TMS_PIN
-#define SWCLK_PIN  TCK_PIN
+/* swd pins */
+#define SWDIO_PORT      0
+#define SWDIO_IN_PORT   0
+#define SWCLK_PORT      1
+#define SWDIO_DNOE_PORT 1
+#define SWDIO_PIN       27
+#define SWDIO_IN_PIN    19
+#define SWCLK_PIN       28
+#define SWDIO_DNOE_PIN  20
+
+/* reset pins */
+#define NRST_PORT     0
+#define NRST_NOE_PORT 1
+#define NRST_PIN      28
+#define NRST_NOE_PIN  14
 
 #define TMS_SET_MODE() \
 	do {               \
 	} while (false)
 
-#define SWDIO_MODE_FLOAT() \
-	do {                   \
+#define SWDIO_MODE_FLOAT() 										\
+	do {														\
+		GPIO->CLR[SWDIO_DNOE_PORT] = (1u << SWDIO_DNOE_PIN);	\
 	} while (false)
 
-#define SWDIO_MODE_DRIVE() \
-	do {                   \
+#define SWDIO_MODE_DRIVE()										\
+	do {														\
+		GPIO->SET[SWDIO_DNOE_PORT] = (1u << SWDIO_DNOE_PIN);	\
 	} while (false)
 
 #define SET_RUN_STATE(state) \
-	{                            \
+	{                        \
 	}
 #define SET_IDLE_STATE(state) \
 	{                         \
